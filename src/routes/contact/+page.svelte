@@ -484,29 +484,7 @@
 </section>
 
 <style>
-  /* Hero Section */
-  .page-hero {
-    background: linear-gradient(
-      135deg,
-      var(--primary-green) 0%,
-      var(--light-green) 100%
-    );
-    color: var(--white);
-    padding: 6rem 0 4rem;
-    text-align: center;
-  }
-
-  .page-hero h1 {
-    color: var(--white);
-    margin-bottom: 1rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1.4rem;
-    opacity: 0.9;
-    font-weight: 400;
-    margin-bottom: 3rem;
-  }
+  /* Hero styles moved to PageHero component */
 
   .tournament-info {
     display: flex;
@@ -911,10 +889,6 @@
   }
 
   @media (max-width: 480px) {
-    .page-hero {
-      padding: 4rem 0 2rem;
-    }
-
     .contact-form {
       padding: 1.5rem;
     }

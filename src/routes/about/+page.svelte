@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { PageHero } from "$lib/components";
   // About page component
 </script>
 
@@ -13,15 +14,10 @@
 </svelte:head>
 
 <!-- Hero Section -->
-<section class="page-hero">
-  <div class="container">
-    <h1>About PinPoint Golf</h1>
-    <p class="hero-subtitle">
-      The complete platform for golf tournament management and community
-      building
-    </p>
-  </div>
-</section>
+<PageHero
+  title="About PinPoint Golf"
+  subtitle="The complete platform for golf tournament management and community building"
+/>
 
 <!-- Mission Section -->
 <section class="mission section">
@@ -339,29 +335,7 @@
 </section>
 
 <style>
-  /* Page Hero */
-  .page-hero {
-    background: linear-gradient(
-      135deg,
-      var(--primary-green) 0%,
-      var(--light-green) 100%
-    );
-    color: var(--white);
-    padding: 6rem 0 4rem;
-    text-align: center;
-  }
-
-  .page-hero h1 {
-    color: var(--white);
-    margin-bottom: 1rem;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-  }
-
-  .hero-subtitle {
-    font-size: 1.4rem;
-    opacity: 0.9;
-    font-weight: 400;
-  }
+  /* Hero styles moved to PageHero component */
 
   /* Mission Section */
   .mission-content {
@@ -776,10 +750,6 @@
     .cta-buttons .btn {
       width: 100%;
       max-width: 300px;
-    }
-
-    .page-hero {
-      padding: 4rem 0 2rem;
     }
   }
 

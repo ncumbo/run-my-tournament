@@ -22,7 +22,7 @@
 
 <style>
   .page-hero {
-    background: var(--gradient-green);
+    background: var(--dark-green);
     color: white;
     padding: 6rem 0 4rem;
     text-align: center;

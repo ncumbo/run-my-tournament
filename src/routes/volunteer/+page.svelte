@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { PageHero } from "$lib/components";
   // Volunteer form data
   let formData = {
     volunteerName: "",
@@ -168,26 +169,25 @@
 </svelte:head>
 
 <!-- Hero Section -->
-<section class="page-hero">
-  <div class="container">
-    <h1>Volunteer Opportunities</h1>
-    <p class="hero-subtitle">Help make our tournament a success</p>
-    <div class="volunteer-stats">
-      <div class="stat-item">
-        <span class="stat-number">50+</span>
-        <span class="stat-label">Volunteers Needed</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">6</span>
-        <span class="stat-label">Different Roles</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">100%</span>
-        <span class="stat-label">Impact on Success</span>
-      </div>
+<PageHero
+  title="Volunteer Opportunities"
+  subtitle="Help make our tournament a success"
+>
+  <div class="volunteer-stats">
+    <div class="stat-item">
+      <span class="stat-number">50+</span>
+      <span class="stat-label">Volunteers Needed</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Different Roles</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">100%</span>
+      <span class="stat-label">Impact on Success</span>
     </div>
   </div>
-</section>
+</PageHero>
 
 <!-- Why Volunteer Section -->
 <section class="why-volunteer section">
@@ -506,29 +506,7 @@
 </section>
 
 <style>
-  /* Hero Section */
-  .page-hero {
-    background: linear-gradient(
-      135deg,
-      var(--primary-green) 0%,
-      var(--light-green) 100%
-    );
-    color: var(--white);
-    padding: 6rem 0 4rem;
-    text-align: center;
-  }
-
-  .page-hero h1 {
-    color: var(--white);
-    margin-bottom: 1rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1.4rem;
-    opacity: 0.9;
-    font-weight: 400;
-    margin-bottom: 3rem;
-  }
+  /* Volunteer Stats */
 
   .volunteer-stats {
     display: grid;
@@ -889,10 +867,6 @@
   }
 
   @media (max-width: 480px) {
-    .page-hero {
-      padding: 4rem 0 2rem;
-    }
-
     .volunteer-form {
       padding: 1.5rem;
     }

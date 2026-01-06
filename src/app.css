@@ -8,11 +8,8 @@
   --dark-green: #0e6027; /* Dark Green */
   --pale-green: #e8f5e8; /* Very Light Green for backgrounds */
 
-  /* Secondary Blue Palette */
-  --secondary-blue: #0f62fe; /* IBM Blue - Secondary */
-  --dark-blue: #0043ce; /* Darker IBM Blue */
-  --light-blue: #4589ff; /* Light IBM Blue */
-  --pale-blue: #e6f2ff; /* Very Light Blue for accents */
+  /* Secondary Blue Palette - Removed in favor of using green and yellow */
+  /* Blue palette variables removed to focus on golf green and yellow theme */
 
   /* Accent Yellow Palette */
   --accent-yellow: #f1c21b; /* Golf Yellow */
@@ -40,13 +37,13 @@
   /* Gradients */
   --gradient-green: linear-gradient(
     135deg,
-    var(--primary-green) 0%,
-    var(--light-green) 100%
+    var(--dark-green) 0%,
+    var(--primary-green) 100%
   );
-  --gradient-blue: linear-gradient(
+  --gradient-yellow: linear-gradient(
     135deg,
-    var(--secondary-blue) 0%,
-    var(--light-blue) 100%
+    var(--accent-yellow) 0%,
+    var(--light-yellow) 100%
   );
   --gradient-subtle: linear-gradient(
     135deg,
@@ -119,7 +116,7 @@ h3 {
 
 h4 {
   font-size: 1.25rem;
-  color: var(--secondary-blue);
+  color: var(--dark-green);
 }
 
 p {
@@ -138,13 +135,13 @@ p {
 
 /* Links */
 a {
-  color: var(--secondary-blue);
+  color: var(--dark-green);
   text-decoration: none;
   transition: var(--transition);
 }
 
 a:hover {
-  color: var(--dark-blue);
+  color: var(--primary-green);
   text-decoration: underline;
 }
 
@@ -160,122 +157,10 @@ a:hover {
 }
 
 .section:nth-child(even) {
-  background-color: var(--light-gray);
+  background-color: var(--pale-green);
 }
 
-/* Enhanced Buttons */
-.btn {
-  display: inline-block;
-  padding: 1rem 2rem;
-  border: none;
-  border-radius: var(--border-radius);
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
-  cursor: pointer;
-  transition: var(--transition);
-  margin: 0.5rem;
-  font-family: inherit;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: left 0.5s;
-}
-
-.btn:hover::before {
-  left: 100%;
-}
-
-.btn-primary {
-  background: var(--gradient-green);
-  color: var(--white);
-  border: 2px solid transparent;
-  box-shadow: var(--shadow);
-}
-
-.btn-primary:hover {
-  background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-green);
-  text-decoration: none;
-  color: var(--white);
-}
-
-.btn-secondary {
-  background: var(--gradient-blue);
-  color: var(--white);
-  border: 2px solid transparent;
-  box-shadow: var(--shadow);
-}
-
-.btn-secondary:hover {
-  background: linear-gradient(135deg, var(--dark-blue), var(--secondary-blue));
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-blue);
-  text-decoration: none;
-  color: var(--white);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--primary-green);
-  border: 2px solid var(--primary-green);
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-outline:hover {
-  background: var(--primary-green);
-  color: var(--white);
-  text-decoration: none;
-  transform: translateY(-1px);
-  box-shadow: var(--shadow);
-}
-
-.btn-ghost {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--white);
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
-}
-
-.btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.4);
-  transform: translateY(-1px);
-}
-
-.btn-large {
-  padding: 1.25rem 2.75rem;
-  font-size: 1.125rem;
-  border-radius: var(--border-radius-large);
-}
-
-.btn-small {
-  padding: 0.75rem 1.5rem;
-  font-size: 0.9rem;
-}
-
-.btn-xl {
-  padding: 1.5rem 3rem;
-  font-size: 1.25rem;
-  border-radius: var(--border-radius-large);
-}
+/* Button styles are now defined in Button.svelte component */
 
 /* Form Elements */
 input,
@@ -366,15 +251,15 @@ label {
 }
 
 .card-header {
-  background: var(--gradient-green);
+  background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
   color: var(--white);
   padding: 2rem;
   text-align: center;
   position: relative;
 }
 
-.card-header-blue {
-  background: var(--gradient-blue);
+.card-header-yellow {
+  background: var(--gradient-yellow);
 }
 
 .card-content {

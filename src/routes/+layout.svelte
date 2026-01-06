@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from "$app/stores";
   import tournamentData from "$lib/data/tournamentData";
+  import Button from "$lib/components/ui/Button.svelte";
   import "../app.css";
 </script>
 
@@ -27,7 +28,12 @@
         </ul>
       </nav>
       <div class="cta-button">
-        <a href="/register" class="btn btn-primary">Register Now</a>
+        <Button
+          variant="primary"
+          onclick={() => (window.location.href = "/register")}
+        >
+          Register Now
+        </Button>
       </div>
     </div>
   </header>
@@ -97,8 +103,8 @@
 
   /* Header Styles */
   .header {
-    background-color: white;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: var(--dark-green);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -109,6 +115,13 @@
     justify-content: space-between;
     align-items: center;
     padding: 1rem 0;
+  }
+
+  .logo a {
+    background-color: var(--white);
+    padding: 5px 5px 0px 5px;
+    border-radius: 5px;
+    display: inline-block;
   }
 
   .logo img {
@@ -125,7 +138,7 @@
   }
 
   .main-nav a {
-    color: var(--text-dark);
+    color: var(--white);
     text-decoration: none;
     font-weight: 500;
     padding: 0.5rem 0;
@@ -133,12 +146,12 @@
   }
 
   .main-nav a:hover {
-    color: var(--primary-green);
+    color: var(--accent-yellow);
   }
 
   .main-nav li.active a {
-    color: var(--primary-green);
-    border-bottom: 2px solid var(--primary-green);
+    color: var(--accent-yellow);
+    border-bottom: 2px solid var(--accent-yellow);
   }
 
   .cta-button {
@@ -158,12 +171,12 @@
   }
 
   .btn-primary {
-    background-color: var(--primary-green);
-    color: white;
+    background-color: var(--accent-yellow);
+    color: var(--text-dark);
   }
 
   .btn-primary:hover {
-    background-color: var(--dark-green);
+    background-color: var(--light-yellow);
     transform: translateY(-2px);
   }
 

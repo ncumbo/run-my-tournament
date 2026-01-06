@@ -36,7 +36,7 @@
       </div>
       <div class="hero-actions">
         <a href="/register" class="btn btn-primary btn-large">Register Now</a>
-        <a href="#tournament-info" class="btn btn-outline btn-large"
+        <a href="#tournament-info" class="btn btn-secondary btn-large"
           >Learn More</a
         >
       </div>
@@ -220,7 +220,11 @@
 <style>
   /* Hero Section */
   .hero {
-    background: var(--gradient-green);
+    background: linear-gradient(
+      135deg,
+      var(--primary-green) 0%,
+      var(--light-green) 100%
+    );x
     color: white;
     padding: 6rem 0 4rem;
     text-align: center;
