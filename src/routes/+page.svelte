@@ -519,7 +519,6 @@
     flex-direction: column;
     min-height: 375px;
     position: relative;
-    text-align: center; /* Center any text content */
   }
 
   .pricing-features {
