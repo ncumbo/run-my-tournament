@@ -28,6 +28,7 @@
 declare module '$env/static/private' {
 	export const NVM_INC: string;
 	export const TERM_PROGRAM: string;
+	export const SPARK_HOME: string;
 	export const NODE: string;
 	export const INIT_CWD: string;
 	export const NVM_CD_FLAGS: string;
@@ -40,8 +41,8 @@ declare module '$env/static/private' {
 	export const VSCODE_PYTHON_AUTOACTIVATE_GUARD: string;
 	export const TERM_PROGRAM_VERSION: string;
 	export const CONDA_PROMPT_MODIFIER: string;
+	export const NODE_OPTIONS: string;
 	export const ZDOTDIR: string;
-	export const ORIGINAL_XDG_CURRENT_DESKTOP: string;
 	export const MallocNanoZone: string;
 	export const COLOR: string;
 	export const npm_config_noproxy: string;
@@ -57,9 +58,11 @@ declare module '$env/static/private' {
 	export const __CF_USER_TEXT_ENCODING: string;
 	export const npm_execpath: string;
 	export const MAMBA_EXE: string;
+	export const npm_config_experimental_network_inspection: string;
 	export const _CE_CONDA: string;
 	export const PATH: string;
 	export const npm_package_json: string;
+	export const VSCODE_INSPECTOR_OPTIONS: string;
 	export const _: string;
 	export const XML_CATALOG_FILES: string;
 	export const npm_config_userconfig: string;
@@ -69,6 +72,7 @@ declare module '$env/static/private' {
 	export const __CFBundleIdentifier: string;
 	export const npm_command: string;
 	export const PWD: string;
+	export const JAVA_HOME: string;
 	export const MAMBA_ROOT_PREFIX: string;
 	export const npm_lifecycle_event: string;
 	export const EDITOR: string;
@@ -78,6 +82,7 @@ declare module '$env/static/private' {
 	export const VSCODE_GIT_ASKPASS_EXTRA_ARGS: string;
 	export const XPC_FLAGS: string;
 	export const npm_config_node_gyp: string;
+	export const SBT_OPTS: string;
 	export const npm_package_version: string;
 	export const _CONDA_ROOT: string;
 	export const _CE_M: string;
@@ -135,6 +140,7 @@ declare module '$env/dynamic/private' {
 	export const env: {
 		NVM_INC: string;
 		TERM_PROGRAM: string;
+		SPARK_HOME: string;
 		NODE: string;
 		INIT_CWD: string;
 		NVM_CD_FLAGS: string;
@@ -147,8 +153,8 @@ declare module '$env/dynamic/private' {
 		VSCODE_PYTHON_AUTOACTIVATE_GUARD: string;
 		TERM_PROGRAM_VERSION: string;
 		CONDA_PROMPT_MODIFIER: string;
+		NODE_OPTIONS: string;
 		ZDOTDIR: string;
-		ORIGINAL_XDG_CURRENT_DESKTOP: string;
 		MallocNanoZone: string;
 		COLOR: string;
 		npm_config_noproxy: string;
@@ -164,9 +170,11 @@ declare module '$env/dynamic/private' {
 		__CF_USER_TEXT_ENCODING: string;
 		npm_execpath: string;
 		MAMBA_EXE: string;
+		npm_config_experimental_network_inspection: string;
 		_CE_CONDA: string;
 		PATH: string;
 		npm_package_json: string;
+		VSCODE_INSPECTOR_OPTIONS: string;
 		_: string;
 		XML_CATALOG_FILES: string;
 		npm_config_userconfig: string;
@@ -176,6 +184,7 @@ declare module '$env/dynamic/private' {
 		__CFBundleIdentifier: string;
 		npm_command: string;
 		PWD: string;
+		JAVA_HOME: string;
 		MAMBA_ROOT_PREFIX: string;
 		npm_lifecycle_event: string;
 		EDITOR: string;
@@ -185,6 +194,7 @@ declare module '$env/dynamic/private' {
 		VSCODE_GIT_ASKPASS_EXTRA_ARGS: string;
 		XPC_FLAGS: string;
 		npm_config_node_gyp: string;
+		SBT_OPTS: string;
 		npm_package_version: string;
 		_CONDA_ROOT: string;
 		_CE_M: string;

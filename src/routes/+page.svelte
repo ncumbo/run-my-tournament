@@ -1,76 +1,14 @@
 <script lang="ts">
-  import { Card, Button } from "$lib/components";
-
-  // Demo viewer state
-  let activeTab = "home";
-  let showSignupModal = false;
-
-  // Mock data for demo
-  const demoTournament = {
-    name: "Sample Charity Golf Tournament",
-    date: "June 15, 2025",
-    charity: "Local Children's Hospital",
-    location: "Pine Valley Golf Club",
-    individualPrice: 125,
-    teamPrice: 450,
-  };
-
-  const platformFeatures = [
-    {
-      icon: "🎯",
-      title: "Easy Tournament Setup",
-      description:
-        "Create professional tournament sites in minutes with our intuitive wizard",
-    },
-    {
-      icon: "💰",
-      title: "Integrated Payments",
-      description:
-        "Secure registration and payment processing with automatic confirmation",
-    },
-    {
-      icon: "📊",
-      title: "Real-time Analytics",
-      description:
-        "Track registrations, revenue, and participant engagement in real-time",
-    },
-    {
-      icon: "🎨",
-      title: "Custom Branding",
-      description:
-        "Personalize your tournament site with logos, colors, and custom content",
-    },
-  ];
-
-  const testimonials = [
-    {
-      name: "Sarah Johnson",
-      role: "Tournament Director",
-      quote:
-        "Pinpoint Golf made organizing our charity tournament effortless. We raised 40% more than last year!",
-    },
-    {
-      name: "Mike Chen",
-      role: "Golf Coordinator",
-      quote:
-        "The registration process was so smooth. Participants loved the professional look and feel.",
-    },
-  ];
-
-  function scrollToDemo() {
-    document
-      .querySelector(".demo-section")
-      ?.scrollIntoView({ behavior: "smooth" });
-  }
+  import tournamentData from "$lib/data/tournamentData";
+  import { Card } from "$lib/components";
 </script>
 
 <svelte:head>
-  <title
-    >Pinpoint Golf - Create Professional Golf Tournament Websites for Free</title
-  >
+  <title>{tournamentData.name} - Golf Tournament</title>
   <meta
     name="description"
-    content="Build beautiful, professional golf tournament websites in minutes. Free platform with integrated registration, payments, and analytics."
+    content="Join us for the {tournamentData.name} on {tournamentData.date}. Support {tournamentData
+      .charity.name} while enjoying a day of golf."
   />
 </svelte:head>
 
@@ -78,210 +16,192 @@
 <section class="hero">
   <div class="container">
     <div class="hero-content">
-      <h1>Create Professional Golf Tournament Websites - Completely Free</h1>
+      <h1>{tournamentData.name}</h1>
       <p class="hero-subtitle">
-        Build stunning tournament sites in minutes with integrated registration,
-        payments, and analytics. Perfect for charity tournaments, corporate
-        events, and golf leagues.
+        Join us on {tournamentData.date} for a day of golf and giving back
       </p>
-      <div class="hero-actions">
-        <Button
-          variant="primary"
-          size="large"
-          onclick={() => (showSignupModal = true)}
-        >
-          🚀 Create Free Tournament Site
-        </Button>
-        <Button variant="secondary" size="large" onclick={scrollToDemo}>
-          👁️ View Live Demo
-        </Button>
+      <div class="hero-details">
+        <div class="hero-detail">
+          <span class="hero-detail-icon">📅</span>
+          <span class="hero-detail-text">{tournamentData.date}</span>
+        </div>
+        <div class="hero-detail">
+          <span class="hero-detail-icon">🏌️</span>
+          <span class="hero-detail-text">{tournamentData.format}</span>
+        </div>
+        <div class="hero-detail">
+          <span class="hero-detail-icon">📍</span>
+          <span class="hero-detail-text">{tournamentData.location.name}</span>
+        </div>
       </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <strong>500+</strong>
-          <span>Tournaments Created</span>
+      <div class="hero-actions">
+        <a href="/register" class="btn btn-primary btn-large">Register Now</a>
+        <a href="#tournament-info" class="btn btn-outline btn-large"
+          >Learn More</a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tournament Info Section -->
+<section class="tournament-info section" id="tournament-info">
+  <div class="container">
+    <h2>Tournament Information</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-icon">📅</div>
+        <h3>When</h3>
+        <p class="info-card-detail">{tournamentData.date}</p>
+        <p class="info-card-detail">{tournamentData.time}</p>
+        <p>Shotgun start - please arrive 1 hour before tee time for check-in</p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-icon">📍</div>
+        <h3>Where</h3>
+        <p class="info-card-detail">{tournamentData.location.name}</p>
+        <p>{tournamentData.location.address}</p>
+        <div class="map-placeholder">
+          <img
+            src="https://maps.googleapis.com/maps/api/staticmap?center={tournamentData
+              .location.coordinates.lat},{tournamentData.location.coordinates
+              .lng}&zoom=14&size=400x200&markers=color:green%7C{tournamentData
+              .location.coordinates.lat},{tournamentData.location.coordinates
+              .lng}&key=YOUR_API_KEY"
+            alt="Map of {tournamentData.location.name}"
+            class="map-image"
+          />
         </div>
-        <div class="stat">
-          <strong>25,000+</strong>
-          <span>Players Registered</span>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-icon">🏌️</div>
+        <h3>Format</h3>
+        <p class="info-card-detail">{tournamentData.format}</p>
+        <p>
+          Teams select the best shot after each stroke, continuing until the
+          ball is holed.
+        </p>
+        <p>
+          Contests include Closest to the Pin and Longest Drive with special
+          prizes!
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing section">
+  <div class="container">
+    <h2>Registration Options</h2>
+    <p class="section-subtitle">Choose the option that works best for you</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-card-header">
+          <h3>Individual Player</h3>
+          <div class="price">${tournamentData.pricing.individual}</div>
         </div>
-        <div class="stat">
-          <strong>$2M+</strong>
-          <span>Raised for Charity</span>
+        <div class="pricing-card-content">
+          <ul class="pricing-features">
+            <li>18 holes of golf</li>
+            <li>Golf cart</li>
+            <li>Welcome breakfast</li>
+            <li>Lunch during play</li>
+            <li>Awards ceremony dinner</li>
+            <li>Tournament gift bag</li>
+            <li>Professional scoring</li>
+          </ul>
+          <a href="/register" class="btn btn-primary">Register as Individual</a>
+        </div>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <div class="pricing-card-header">
+          <h3>Foursome</h3>
+          <div class="price">${tournamentData.pricing.foursome}</div>
+          <div class="savings">
+            Save ${tournamentData.pricing.individual * 4 -
+              tournamentData.pricing.foursome}!
+          </div>
+        </div>
+        <div class="pricing-card-content">
+          <ul class="pricing-features">
+            <li>Everything in Individual Registration</li>
+            <li>Reserved parking spot</li>
+            <li>Team photo session</li>
+            <li>Priority tee time selection</li>
+            <li>Complimentary team snacks</li>
+          </ul>
+          <a href="/register" class="btn btn-primary">Register a Team</a>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-card-header">
+          <h3>Sponsorship</h3>
+          <div class="price">Multiple Options</div>
+        </div>
+        <div class="pricing-card-content">
+          <ul class="pricing-features">
+            {#each tournamentData.pricing.sponsorships as sponsorship}
+              <li>{sponsorship.name} - ${sponsorship.price}</li>
+            {/each}
+            <li>Custom packages available</li>
+          </ul>
+          <a href="/register" class="btn btn-outline"
+            >View Sponsorship Details</a
+          >
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Features Section -->
-<section class="features">
+<!-- Timeline Section -->
+<section class="timeline section">
   <div class="container">
-    <h2>Everything You Need for Successful Tournaments</h2>
-    <div class="features-grid">
-      {#each platformFeatures as feature}
-        <Card variant="default" padding="large" hoverable={true}>
-          <div class="feature-card">
-            <div class="feature-icon">{feature.icon}</div>
-            <h3>{feature.title}</h3>
-            <p>{feature.description}</p>
+    <h2>Event Timeline</h2>
+    <div class="timeline-container">
+      {#each tournamentData.timeline as item}
+        <div class="timeline-item">
+          <div class="timeline-time">{item.time}</div>
+          <div class="timeline-content">
+            <h4>{item.event}</h4>
           </div>
-        </Card>
+        </div>
       {/each}
     </div>
   </div>
 </section>
 
-<!-- Demo Section -->
-<section class="demo-section">
+<!-- Charity Section -->
+<section class="charity section">
   <div class="container">
-    <h2>See What Your Tournament Site Will Look Like</h2>
-    <p class="demo-subtitle">
-      Explore a live example of a tournament website created with Pinpoint Golf
-    </p>
-
-    <!-- Demo Tabs -->
-    <div class="demo-tabs">
-      <button
-        class="demo-tab"
-        class:active={activeTab === "home"}
-        on:click={() => (activeTab = "home")}
-      >
-        🏠 Home
-      </button>
-      <button
-        class="demo-tab"
-        class:active={activeTab === "registration"}
-        on:click={() => (activeTab = "registration")}
-      >
-        📝 Registration
-      </button>
-      <button
-        class="demo-tab"
-        class:active={activeTab === "about"}
-        on:click={() => (activeTab = "about")}
-      >
-        ℹ️ About
-      </button>
-    </div>
-
-    <!-- Demo Content -->
-    <div class="demo-viewer">
-      {#if activeTab === "home"}
-        <div class="demo-content">
-          <div class="demo-hero">
-            <h1>{demoTournament.name}</h1>
-            <p>Supporting {demoTournament.charity} • {demoTournament.date}</p>
-            <div class="demo-cta">
-              <Button variant="primary"
-                >Register Now - ${demoTournament.individualPrice}</Button
-              >
-              <Button variant="secondary">Learn More</Button>
-            </div>
-          </div>
-          <div class="demo-sections">
-            <div class="demo-section-item">
-              <h3>📅 Event Details</h3>
-              <p>June 15, 2025 at {demoTournament.location}</p>
-            </div>
-            <div class="demo-section-item">
-              <h3>💝 Our Cause</h3>
-              <p>Supporting {demoTournament.charity} with 100% of proceeds</p>
-            </div>
-            <div class="demo-section-item">
-              <h3>🏆 Tournament Format</h3>
-              <p>18-hole scramble with prizes and dinner</p>
-            </div>
-          </div>
-        </div>
-      {:else if activeTab === "registration"}
-        <div class="demo-content">
-          <h2>Registration Options</h2>
-          <div class="demo-pricing">
-            <div class="price-card">
-              <h3>Individual Player</h3>
-              <div class="price">${demoTournament.individualPrice}</div>
-              <ul>
-                <li>18 holes of golf</li>
-                <li>Cart and lunch included</li>
-                <li>Awards ceremony dinner</li>
-              </ul>
-              <Button variant="primary">Register Individual</Button>
-            </div>
-            <div class="price-card">
-              <h3>Team (4 Players)</h3>
-              <div class="price">${demoTournament.teamPrice}</div>
-              <ul>
-                <li>Reserved foursome</li>
-                <li>Team photo opportunity</li>
-                <li>Group coordination</li>
-              </ul>
-              <Button variant="primary">Register Team</Button>
-            </div>
-          </div>
-          <div class="demo-help">
-            <h4>Need Help?</h4>
-            <p>Contact our tournament coordinator at tournament@example.org</p>
-          </div>
-        </div>
-      {:else if activeTab === "about"}
-        <div class="demo-content">
-          <h2>About Our Tournament</h2>
-          <div class="demo-about">
-            <div class="about-section">
-              <h3>Our Mission</h3>
-              <p>
-                What started as a small group of golf enthusiasts wanting to
-                make a difference has grown into an annual tradition supporting {demoTournament.charity}.
-                Every dollar raised goes directly to helping children in our
-                community.
-              </p>
-            </div>
-            <div class="about-section">
-              <h3>Tournament History</h3>
-              <p>
-                Now in its 5th year, our tournament has raised over $75,000 for
-                local charities and brought together more than 200 golfers who
-                share our passion for giving back.
-              </p>
-            </div>
-            <div class="about-gallery">
-              <h3>Photo Gallery</h3>
-              <div class="gallery-grid">
-                <div class="gallery-item">📸 Tournament highlights</div>
-                <div class="gallery-item">🏆 Awards ceremony</div>
-                <div class="gallery-item">🤝 Community impact</div>
-              </div>
-            </div>
-          </div>
+    <h2>Supporting a Great Cause</h2>
+    <div class="charity-content">
+      <div class="charity-info">
+        <h3>{tournamentData.charity.name}</h3>
+        <p>{tournamentData.charity.description}</p>
+        <p>100% of proceeds go directly to supporting this important cause.</p>
+        <a
+          href={tournamentData.charity.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary">Learn More About the Charity</a
+        >
+      </div>
+      {#if tournamentData.charity.logo}
+        <div class="charity-logo">
+          <img
+            src={tournamentData.charity.logo}
+            alt={tournamentData.charity.name}
+          />
         </div>
       {/if}
-    </div>
-
-    <div class="demo-footer">
-      <p>
-        <strong>Quick Links:</strong> About • Registration • Contact • History
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- Testimonials -->
-<section class="testimonials">
-  <div class="container">
-    <h2>Trusted by Tournament Organizers</h2>
-    <div class="testimonials-grid">
-      {#each testimonials as testimonial}
-        <Card variant="default" padding="large">
-          <div class="testimonial">
-            <p>"{testimonial.quote}"</p>
-            <div class="testimonial-author">
-              <strong>{testimonial.name}</strong>
-              <span>{testimonial.role}</span>
-            </div>
-          </div>
-        </Card>
-      {/each}
     </div>
   </div>
 </section>
@@ -289,83 +209,20 @@
 <!-- CTA Section -->
 <section class="cta-section">
   <div class="container">
-    <Card variant="elevated" padding="large">
-      <div class="cta-content">
-        <h2>Ready to Create Your Tournament Site?</h2>
-        <p>
-          Join hundreds of tournament organizers who trust Pinpoint Golf for
-          their events.
-        </p>
-        <Button
-          variant="primary"
-          size="large"
-          onclick={() => (showSignupModal = true)}
-        >
-          Start Building - It's Free!
-        </Button>
-      </div>
-    </Card>
+    <div class="cta-content">
+      <h2>Ready to Join Us?</h2>
+      <p>Register today and be part of this amazing event</p>
+      <a href="/register" class="btn btn-primary btn-large">Register Now</a>
+    </div>
   </div>
 </section>
 
-<!-- Signup Modal -->
-{#if showSignupModal}
-  <div
-    class="modal-overlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="signup-modal-title"
-    tabindex="-1"
-    on:click={() => (showSignupModal = false)}
-    on:keydown={(e) => e.key === "Escape" && (showSignupModal = false)}
-  >
-    <div class="modal-content" role="document">
-      <button class="close-btn" on:click={() => (showSignupModal = false)}
-        >✕</button
-      >
-      <div class="signup-form">
-        <h2 id="signup-modal-title">Create Your Free Tournament Site</h2>
-        <p>Get started in less than 2 minutes</p>
-
-        <div class="signup-benefits">
-          <div class="benefit">✅ Free forever</div>
-          <div class="benefit">✅ Professional design</div>
-          <div class="benefit">✅ Payment processing</div>
-        </div>
-
-        <div class="modal-actions">
-          <Button
-            variant="primary"
-            size="large"
-            onclick={() => {
-              showSignupModal = false;
-              window.location.href = "/signup";
-            }}
-          >
-            Sign Up Now - It's Free!
-          </Button>
-        </div>
-
-        <p class="signup-note">
-          No credit card required • Setup takes 2 minutes
-        </p>
-      </div>
-    </div>
-  </div>
-{/if}
-
 <style>
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-  }
-
   /* Hero Section */
   .hero {
     background: var(--gradient-green);
     color: white;
-    padding: 4rem 0;
+    padding: 6rem 0 4rem;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -403,14 +260,12 @@
 
   .hero-content h1 {
     color: white;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    margin-bottom: 1.5rem;
-    font-weight: 700;
+    margin-bottom: 1rem;
   }
 
   .hero-subtitle {
     color: var(--accent-yellow);
-    font-size: 1.25rem;
+    font-size: 1.4rem;
     margin-bottom: 2rem;
     opacity: 0.95;
     max-width: 800px;
@@ -418,471 +273,348 @@
     margin-right: auto;
   }
 
+  .hero-details {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+  }
+
+  .hero-detail-icon {
+    font-size: 1.5rem;
+  }
+
+  .hero-detail-text {
+    font-weight: 500;
+  }
+
   .hero-actions {
     display: flex;
     gap: 1rem;
     justify-content: center;
-    margin-bottom: 3rem;
+    margin-top: 2rem;
     flex-wrap: wrap;
   }
 
-  .hero-stats {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    flex-wrap: wrap;
-  }
-
-  .stat {
-    text-align: center;
-  }
-
-  .stat strong {
-    display: block;
-    font-size: 2rem;
-    font-weight: 700;
-  }
-
-  .stat span {
-    font-size: 0.9rem;
-    opacity: 0.9;
-  }
-
-  /* Features Section */
-  .features {
-    padding: 4rem 0;
-    background: var(--light-gray);
-  }
-
-  .features h2 {
-    text-align: center;
-    margin-bottom: 3rem;
-    font-size: 2.5rem;
-    color: var(--text-dark);
-  }
-
-  .features-grid {
+  /* Tournament Info Section */
+  .info-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2rem;
+    margin-top: 3rem;
   }
 
-  .feature-card {
+  .info-card {
+    background: white;
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow);
+    padding: 2rem;
     text-align: center;
+    transition: var(--transition);
   }
 
-  .feature-icon {
+  .info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .info-card-icon {
     font-size: 3rem;
     margin-bottom: 1rem;
   }
 
-  .feature-card h3 {
-    margin-bottom: 1rem;
-    color: var(--text-dark);
+  .info-card-detail {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-green);
+    margin-bottom: 0.5rem;
   }
 
-  .feature-card p {
-    color: var(--medium-gray);
-    line-height: 1.6;
-  }
-
-  /* Demo Section */
-  .demo-section {
-    padding: 4rem 0;
-  }
-
-  .demo-section h2 {
-    text-align: center;
-    margin-bottom: 1rem;
-    font-size: 2.5rem;
-    color: var(--text-dark);
-  }
-
-  .demo-subtitle {
-    text-align: center;
-    margin-bottom: 3rem;
-    color: var(--medium-gray);
-    font-size: 1.1rem;
-  }
-
-  .demo-tabs {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-
-  .demo-tab {
-    padding: 0.75rem 1.5rem;
-    border: 2px solid var(--light-gray);
-    background: white;
+  .map-placeholder {
+    margin-top: 1rem;
     border-radius: var(--border-radius);
-    cursor: pointer;
-    font-weight: 500;
-    transition: var(--transition);
-  }
-
-  .demo-tab:hover {
-    border-color: var(--primary-green);
-  }
-
-  .demo-tab.active {
-    background: var(--primary-green);
-    color: white;
-    border-color: var(--primary-green);
-  }
-
-  .demo-viewer {
-    background: white;
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow);
     overflow: hidden;
-    margin-bottom: 2rem;
+    height: 200px;
+    background-color: var(--light-gray);
   }
 
-  .demo-content {
-    padding: 2rem;
-  }
-
-  .demo-hero {
-    text-align: center;
-    padding: 2rem;
-    background: var(--gradient-green);
-    color: white;
-    margin: -2rem -2rem 2rem -2rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .demo-hero::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
+  .map-image {
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.1),
-      transparent
-    );
-    animation: shimmer 3s ease-in-out infinite;
+    object-fit: cover;
   }
 
-  @keyframes shimmer {
-    0% {
-      left: -100%;
-    }
-    100% {
-      left: 100%;
-    }
-  }
-
-  .demo-hero h1 {
-    color: white;
-    margin-bottom: 0.5rem;
-    font-size: 2rem;
-  }
-
-  .demo-hero p {
-    color: var(--accent-yellow);
-    margin-bottom: 1.5rem;
-    opacity: 0.9;
-  }
-
-  .demo-cta {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .demo-sections {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .demo-section-item {
-    text-align: center;
-    padding: 1rem;
-    background: var(--light-gray);
-    border-radius: var(--border-radius);
-  }
-
-  .demo-section-item h3 {
-    margin-bottom: 0.5rem;
-    color: var(--text-dark);
-  }
-
-  .demo-pricing {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-    margin-bottom: 2rem;
-  }
-
-  .price-card {
-    border: 2px solid var(--light-gray);
-    border-radius: var(--border-radius);
-    padding: 2rem;
-    text-align: center;
-  }
-
-  .price-card h3 {
-    margin-bottom: 1rem;
-    color: var(--text-dark);
-  }
-
-  .price {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--primary-green);
-    margin-bottom: 1rem;
-  }
-
-  .price-card ul {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0;
-  }
-
-  .price-card li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--light-gray);
-  }
-
-  .demo-help {
-    text-align: center;
-    padding: 1.5rem;
-    background: var(--light-gray);
-    border-radius: var(--border-radius);
-  }
-
-  .demo-about {
-    display: grid;
-    gap: 2rem;
-  }
-
-  .about-section h3 {
-    margin-bottom: 1rem;
-    color: var(--text-dark);
-  }
-
-  .about-section p {
-    color: var(--medium-gray);
-    line-height: 1.6;
-  }
-
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-
-  .gallery-item {
-    background: var(--light-gray);
-    padding: 2rem;
-    border-radius: var(--border-radius);
-    text-align: center;
-    color: var(--medium-gray);
-  }
-
-  .demo-footer {
-    text-align: center;
-    padding: 1rem;
-    background: var(--light-gray);
-    border-radius: var(--border-radius);
-    color: var(--medium-gray);
-  }
-
-  /* Testimonials */
-  .testimonials {
-    padding: 4rem 0;
-    background: var(--light-gray);
-  }
-
-  .testimonials h2 {
-    text-align: center;
-    margin-bottom: 3rem;
-    font-size: 2.5rem;
-    color: var(--text-dark);
-  }
-
-  .testimonials-grid {
+  /* Pricing Section */
+  .pricing-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2rem;
+    margin-top: 3rem;
   }
 
-  .testimonial p {
-    font-style: italic;
-    font-size: 1.1rem;
-    margin-bottom: 1rem;
-    color: var(--medium-gray);
+  .pricing-card {
+    background: white;
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+    border: 3px solid transparent;
   }
 
-  .testimonial-author strong {
+  .pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .pricing-card.featured {
+    border-color: var(--accent-yellow);
+    transform: scale(1.05);
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    background: var(--accent-yellow);
     color: var(--text-dark);
+    padding: 0.5rem 2rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transform: rotate(35deg);
+    z-index: 10;
   }
 
-  .testimonial-author span {
-    color: var(--medium-gray);
-    display: block;
-    font-size: 0.9rem;
+  .pricing-card-header {
+    background: linear-gradient(
+      135deg,
+      var(--primary-green),
+      var(--light-green)
+    );
+    color: white;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .pricing-card-header h3 {
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  .price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent-yellow);
+    margin-bottom: 0.5rem;
+  }
+
+  .savings {
+    color: var(--accent-yellow);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .pricing-card-content {
+    padding: 2rem;
+  }
+
+  .pricing-features {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+  }
+
+  .pricing-features li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--light-gray);
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .pricing-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--primary-green);
+    font-weight: bold;
+  }
+
+  .pricing-features li:last-child {
+    border-bottom: none;
+  }
+
+  /* Timeline Section */
+  .timeline-container {
+    max-width: 800px;
+    margin: 3rem auto 0;
+    position: relative;
+  }
+
+  .timeline-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    background: var(--primary-green);
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .timeline-time {
+    width: 45%;
+    text-align: right;
+    padding-right: 2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-green);
+  }
+
+  .timeline-content {
+    width: 45%;
+    padding-left: 2rem;
+  }
+
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    background: var(--accent-yellow);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    border: 4px solid var(--primary-green);
+  }
+
+  /* Charity Section */
+  .charity-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .charity-info h3 {
+    margin-bottom: 1.5rem;
+  }
+
+  .charity-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .charity-logo img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: var(--border-radius);
   }
 
   /* CTA Section */
   .cta-section {
+    background: var(--gradient-green);
+    color: white;
     padding: 4rem 0;
-  }
-
-  .cta-content {
     text-align: center;
+    margin-top: 3rem;
   }
 
   .cta-content h2 {
+    color: white;
     margin-bottom: 1rem;
-    font-size: 2.5rem;
-    color: var(--text-dark);
   }
 
   .cta-content p {
+    color: white;
+    opacity: 0.9;
+    font-size: 1.2rem;
     margin-bottom: 2rem;
-    font-size: 1.1rem;
-    color: var(--medium-gray);
   }
 
-  /* Modal Styles */
-  .modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-  }
-
-  .modal-content {
-    background: white;
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow);
-    max-width: 500px;
-    width: 90%;
-    max-height: 90vh;
-    overflow-y: auto;
-    position: relative;
-  }
-
-  .close-btn {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: var(--medium-gray);
-  }
-
-  .signup-form {
-    padding: 2rem;
-  }
-
-  .signup-form h2 {
-    margin-bottom: 0.5rem;
-    color: var(--text-dark);
-  }
-
-  .signup-form p {
-    margin-bottom: 2rem;
-    color: var(--medium-gray);
-  }
-
-  .form-group {
-    margin-bottom: 1.5rem;
-  }
-
-  .form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-    color: var(--text-dark);
-  }
-
-  .form-group input {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--medium-gray);
-    border-radius: var(--border-radius);
-    font-size: 1rem;
-  }
-
-  .signup-benefits {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin: 1.5rem 0;
-    flex-wrap: wrap;
-  }
-
-  .benefit {
-    color: var(--primary-green);
-    font-weight: 600;
-    font-size: 0.9rem;
-  }
-
-  .modal-actions {
-    margin: 2rem 0;
-  }
-
-  .signup-note {
-    text-align: center;
-    margin-top: 1rem;
-    font-size: 0.9rem;
-    color: var(--medium-gray);
-  }
-
-  /* Responsive Design */
+  /* Responsive Styles */
   @media (max-width: 768px) {
-    .hero-stats {
-      gap: 2rem;
+    .hero-details {
+      flex-direction: column;
+      gap: 1rem;
     }
 
-    .stat {
-      flex: 1;
-      min-width: 120px;
-    }
-
-    .features-grid {
+    .info-grid,
+    .pricing-grid {
       grid-template-columns: 1fr;
     }
 
-    .demo-tabs {
-      gap: 0.5rem;
+    .pricing-card.featured {
+      transform: none;
     }
 
-    .demo-tab {
-      padding: 0.5rem 1rem;
-      font-size: 0.9rem;
+    .timeline-container::before {
+      left: 30px;
     }
 
-    .demo-sections {
+    .timeline-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .timeline-time,
+    .timeline-content {
+      width: 100%;
+      text-align: left;
+      padding-left: 60px;
+      padding-right: 0;
+    }
+
+    .timeline-item::before {
+      left: 30px;
+    }
+
+    .charity-content {
       grid-template-columns: 1fr;
     }
 
-    .demo-pricing {
-      grid-template-columns: 1fr;
+    .charity-logo {
+      order: -1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding: 4rem 0 2rem;
     }
 
-    .testimonials-grid {
-      grid-template-columns: 1fr;
+    .hero-subtitle {
+      font-size: 1.1rem;
+    }
+
+    .info-card,
+    .pricing-card {
+      padding: 1.5rem;
+    }
+
+    .price {
+      font-size: 2rem;
     }
   }
 </style>

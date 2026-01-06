@@ -186,7 +186,7 @@
           status: 'pending' as const
         },
         preferences,
-        meta {
+        metadata: {
           source: 'website' as const,
           ipAddress: await getClientIP(),
           userAgent: navigator.userAgent,
@@ -484,4 +484,4 @@
             <h4>Equipment & Services</h4>
             <label class="checkbox-option">
               <input type="checkbox" bind:checked={preferences.wantsCart} />
-              <span>Golf Cart
+              <span>Golf Cart</span>

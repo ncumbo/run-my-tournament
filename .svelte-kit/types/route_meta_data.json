@@ -1,9 +1,6 @@
 {
 	"/": [],
 	"/about": [],
-	"/admin/dashboard": [],
-	"/admin/login": [],
-	"/admin/register": [],
 	"/api/admin/login": [
 		"src/routes/api/admin/login/+server.ts"
 	],
@@ -41,23 +38,10 @@
 		"src/routes/api/v1/tournaments/+server.ts"
 	],
 	"/contact": [],
-	"/dashboard": [],
-	"/dashboard/analytics": [],
-	"/dashboard/customization": [],
-	"/dashboard/domains": [],
-	"/dashboard/payments": [],
-	"/dashboard/tournaments": [],
-	"/dashboard/tournaments/create": [],
 	"/history": [],
 	"/leaderboard": [],
-	"/login": [],
 	"/register": [],
-	"/signup": [],
 	"/sponsorship": [],
 	"/tournament-details": [],
-	"/volunteer": [],
-	"/[subdomain]": [
-		"src/routes/[subdomain]/+layout.server.ts",
-		"src/routes/[subdomain]/+layout.server.ts"
-	]
+	"/volunteer": []
 }
