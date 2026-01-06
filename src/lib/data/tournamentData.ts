@@ -17,6 +17,7 @@ export interface TournamentData {
   pricing: {
     individual: number;
     foursome: number;
+    dinnerOnly: number;
     sponsorships: Array<{ name: string; price: number; description: string }>;
   };
   charity: {
@@ -45,6 +46,7 @@ const tournamentData: TournamentData = {
   pricing: {
     individual: 150,
     foursome: 550,
+    dinnerOnly: 40,
     sponsorships: [
       {
         name: "Hole Sponsor",

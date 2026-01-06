@@ -57,8 +57,8 @@ declare module '$env/static/private' {
 	export const ELECTRON_RUN_AS_NODE: string;
 	export const PATH: string;
 	export const npm_package_json: string;
-	export const XML_CATALOG_FILES: string;
 	export const _: string;
+	export const XML_CATALOG_FILES: string;
 	export const npm_config_userconfig: string;
 	export const npm_config_init_module: string;
 	export const CONDA_PREFIX: string;
@@ -164,8 +164,8 @@ declare module '$env/dynamic/private' {
 		ELECTRON_RUN_AS_NODE: string;
 		PATH: string;
 		npm_package_json: string;
-		XML_CATALOG_FILES: string;
 		_: string;
+		XML_CATALOG_FILES: string;
 		npm_config_userconfig: string;
 		npm_config_init_module: string;
 		CONDA_PREFIX: string;

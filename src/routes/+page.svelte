@@ -48,13 +48,24 @@
 <section class="tournament-info section" id="tournament-info">
   <div class="container">
     <h2>Tournament Information</h2>
+    <p class="section-subtitle">Everything you need to know about the event</p>
+
     <div class="info-grid">
       <div class="info-card">
         <div class="info-card-icon">📅</div>
         <h3>When</h3>
         <p class="info-card-detail">{tournamentData.date}</p>
         <p class="info-card-detail">{tournamentData.time}</p>
-        <p>Shotgun start - please arrive 1 hour before tee time for check-in</p>
+        <div class="info-card-highlights">
+          <div class="highlight-item">
+            <span class="highlight-icon">🚩</span>
+            <span>Shotgun Start</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">⏰</span>
+            <span>Arrive 1 hour before for check-in</span>
+          </div>
+        </div>
       </div>
 
       <div class="info-card">
@@ -63,7 +74,7 @@
         <p class="info-card-detail">{tournamentData.location.name}</p>
         <p>{tournamentData.location.address}</p>
         <div class="map-placeholder">
-          <img
+          <!-- <img
             src="https://maps.googleapis.com/maps/api/staticmap?center={tournamentData
               .location.coordinates.lat},{tournamentData.location.coordinates
               .lng}&zoom=14&size=400x200&markers=color:green%7C{tournamentData
@@ -71,22 +82,28 @@
               .lng}&key=YOUR_API_KEY"
             alt="Map of {tournamentData.location.name}"
             class="map-image"
-          />
+          /> -->
         </div>
       </div>
 
       <div class="info-card">
         <div class="info-card-icon">🏌️</div>
-        <h3>Format</h3>
+        <h3>Format & Rules</h3>
         <p class="info-card-detail">{tournamentData.format}</p>
-        <p>
-          Teams select the best shot after each stroke, continuing until the
-          ball is holed.
-        </p>
-        <p>
-          Contests include Closest to the Pin and Longest Drive with special
-          prizes!
-        </p>
+        <div class="info-card-highlights">
+          <div class="highlight-item">
+            <span class="highlight-icon">🏆</span>
+            <span>Scramble Format - Best shot selection</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">🎯</span>
+            <span>Closest to Pin contest (Hole 6)</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">💪</span>
+            <span>Longest Drive contest (Hole 18)</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -105,20 +122,19 @@
           <div class="price">${tournamentData.pricing.individual}</div>
         </div>
         <div class="pricing-card-content">
-          <ul class="pricing-features">
+          <ul class="pricing-features compact">
             <li>18 holes of golf</li>
             <li>Golf cart</li>
             <li>Welcome breakfast</li>
             <li>Lunch during play</li>
             <li>Awards ceremony dinner</li>
             <li>Tournament gift bag</li>
-            <li>Professional scoring</li>
           </ul>
           <a href="/register" class="btn btn-primary">Register as Individual</a>
         </div>
       </div>
 
-      <div class="pricing-card featured">
+      <div class="pricing-card">
         <div class="popular-badge">Most Popular</div>
         <div class="pricing-card-header">
           <h3>Foursome</h3>
@@ -129,14 +145,29 @@
           </div>
         </div>
         <div class="pricing-card-content">
-          <ul class="pricing-features">
+          <ul class="pricing-features compact">
             <li>Everything in Individual Registration</li>
             <li>Reserved parking spot</li>
             <li>Team photo session</li>
             <li>Priority tee time selection</li>
-            <li>Complimentary team snacks</li>
           </ul>
           <a href="/register" class="btn btn-primary">Register a Team</a>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-card-header">
+          <h3>Dinner Only</h3>
+          <div class="price">${tournamentData.pricing.dinnerOnly}</div>
+        </div>
+        <div class="pricing-card-content">
+          <ul class="pricing-features compact">
+            <li>Awards ceremony attendance</li>
+            <li>Full dinner service</li>
+            <li>Access to silent auctions</li>
+            <li>Evening entertainment</li>
+          </ul>
+          <a href="/register" class="btn btn-primary">Register for Dinner</a>
         </div>
       </div>
 
@@ -146,7 +177,7 @@
           <div class="price">Multiple Options</div>
         </div>
         <div class="pricing-card-content">
-          <ul class="pricing-features">
+          <ul class="pricing-features compact">
             {#each tournamentData.pricing.sponsorships as sponsorship}
               <li>{sponsorship.name} - ${sponsorship.price}</li>
             {/each}
@@ -224,8 +255,8 @@
       135deg,
       var(--primary-green) 0%,
       var(--light-green) 100%
-    );x
-    color: white;
+    );
+    color: var(--white);
     padding: 6rem 0 4rem;
     text-align: center;
     position: relative;
@@ -314,7 +345,7 @@
   /* Tournament Info Section */
   .info-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 2rem;
     margin-top: 3rem;
   }
@@ -326,6 +357,9 @@
     padding: 2rem;
     text-align: center;
     transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    border-top: 4px solid var(--primary-green);
   }
 
   .info-card:hover {
@@ -334,15 +368,55 @@
   }
 
   .info-card-icon {
-    font-size: 3rem;
+    font-size: 3.5rem;
     margin-bottom: 1rem;
+    color: var(--primary-green);
+    background: var(--pale-green);
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
   }
 
   .info-card-detail {
     font-size: 1.2rem;
     font-weight: 600;
     color: var(--primary-green);
-    margin-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--light-gray);
+  }
+
+  .info-card-highlights {
+    margin-top: 1rem;
+    text-align: left;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition-fast);
+  }
+
+  .highlight-item:hover {
+    background: var(--pale-green);
+  }
+
+  .highlight-icon {
+    font-size: 1.1rem;
+    color: var(--dark-green);
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .map-placeholder {
@@ -351,6 +425,7 @@
     overflow: hidden;
     height: 200px;
     background-color: var(--light-gray);
+    border: 2px solid var(--light-green);
   }
 
   .map-image {
@@ -362,9 +437,9 @@
   /* Pricing Section */
   .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    margin-top: 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
   }
 
   .pricing-card {
@@ -387,9 +462,13 @@
     transform: scale(1.05);
   }
 
+  .pricing-card.dinner-only {
+    border-color: var(--light-green);
+  }
+
   .popular-badge {
     position: absolute;
-    top: 20px;
+    top: 15px;
     right: -30px;
     background: var(--accent-yellow);
     color: var(--text-dark);
@@ -407,20 +486,24 @@
       var(--light-green)
     );
     color: white;
-    padding: 2rem;
+    padding: 1.5rem;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    height: 180px; /* Set a fixed height for all pricing card headers */
+    justify-content: center;
   }
 
   .pricing-card-header h3 {
     color: white;
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
   }
 
   .price {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     font-weight: 700;
     color: var(--accent-yellow);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
   }
 
   .savings {
@@ -431,20 +514,39 @@
   }
 
   .pricing-card-content {
-    padding: 2rem;
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 375px;
+    position: relative;
+    text-align: center; /* Center any text content */
   }
 
   .pricing-features {
     list-style: none;
-    margin: 0 0 2rem;
+    margin: 0;
     padding: 0;
+    flex: 1;
   }
 
-  .pricing-features li {
-    padding: 0.75rem 0;
+  .pricing-card-content a.btn {
+    padding: 0.75rem 1.25rem;
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 2.5rem);
+    text-align: center;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .pricing-features.compact li {
+    padding: 0.5rem 0;
     border-bottom: 1px solid var(--light-gray);
     position: relative;
     padding-left: 1.5rem;
+    font-size: 0.95rem;
   }
 
   .pricing-features li::before {
@@ -571,6 +673,11 @@
 
     .pricing-card.featured {
       transform: none;
+      order: -1;
+    }
+
+    .pricing-card.dinner-only {
+      order: 1;
     }
 
     .timeline-container::before {
@@ -615,6 +722,12 @@
     .info-card,
     .pricing-card {
       padding: 1.5rem;
+    }
+
+    .info-card-icon {
+      width: 60px;
+      height: 60px;
+      font-size: 2.5rem;
     }
 
     .price {
